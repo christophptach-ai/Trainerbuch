@@ -1,6 +1,6 @@
 /* Service Worker: hält die App für den Offline-Betrieb bereit. Enthält keine Daten, nur die Programmdateien.
    Bei jedem Update ändert sich VERSION. Der Browser erkennt die neue Datei, die App zeigt „Neue Version bereit“. */
-const VERSION = '1.0.2';
+const VERSION = '1.0.5';
 const CACHE = 'trainerbuch-' + VERSION;
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
