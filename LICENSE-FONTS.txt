@@ -1,7 +1,16 @@
-Schriftlizenz für Barlow und Barlow Condensed
-(in index.html eingebettet)
+Schriftlizenzen
+(alle Schriften sind in index.html eingebettet)
 
+1. Barlow und Barlow Condensed (Oberfläche der App)
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+2. Trainerbuch PDF Sans (nur für Namen mit Sonderbuchstaben in PDFs)
+Auszug aus Liberation Sans 2.1.5, auf die benötigten Zeichen gekürzt und
+deshalb umbenannt.
+Digitized data copyright (c) 2010 Google Corporation
+with Reserved Font Arimo, Tinos and Cousine.
+Copyright (c) 2012 Red Hat, Inc.
+with Reserved Font Name Liberation.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

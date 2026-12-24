@@ -14,4 +14,4 @@ Alle Rechte vorbehalten, soweit an diesem Code Schutzrechte bestehen. Eine Erlau
 
 ## Fremde Bestandteile
 
-Die eingebetteten Schriften Barlow und Barlow Condensed stehen unter der SIL Open Font License 1.1. Copyright 2017 The Barlow Project Authors. Der vollständige Lizenztext steht in `LICENSE-FONTS.txt`.
+Die eingebetteten Schriften stehen unter der SIL Open Font License 1.1: Barlow und Barlow Condensed (Copyright 2017 The Barlow Project Authors) sowie ein umbenannter Auszug aus Liberation Sans für Sonderbuchstaben in PDFs (Copyright 2010 Google Corporation, 2012 Red Hat, Inc.). Der vollständige Lizenztext steht in `LICENSE-FONTS.txt`.
