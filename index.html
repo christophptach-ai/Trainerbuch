@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <title>Trainerbuch U15</title>
 <style>
 :root{
@@ -926,6 +927,15 @@ function watchModal(){
     w.addEventListener('cancel', e => { if (e.cancelable && modalHalten()) e.preventDefault(); });
     w.addEventListener('close', () => { if (mWatch === w){ mWatch = null; closeModal(); } });
   }catch(e){ mWatch = null; }
+}
+/* Hinweis zur Nutzung: beim ersten Öffnen, bis „Verstanden“ getippt ist, und dauerhaft unter „Daten“. Gleicher Inhalt wie in der README. */
+const HINWEIS = ['Privates Hobbyprojekt. Mit KI erstellt, nicht unabhängig geprüft.',
+  'Eine Erlaubnis zur Nutzung wird nicht erteilt. Keine Gewähr, kein Support. Wer die App dennoch nutzt, tut dies ohne Erlaubnis und auf eigene Gefahr.'];
+function hinweisZeigen(){
+  try{ if (localStorage.getItem('tb.hinweis.v1')) return; }catch(e){}
+  openModal('<h2>Hinweis</h2>'+HINWEIS.map(x => '<p>'+esc(x)+'</p>').join('')+'<div class="row" style="margin-top:1rem"><button class="btn primary" data-ok="1">Verstanden</button></div>', m => {
+    m.querySelector('[data-ok]').addEventListener('click', () => { try{ localStorage.setItem('tb.hinweis.v1', '1'); }catch(e){} closeModal(); });
+  }, true);
 }
 function askText(title, label, def, okLabel, cb){
   openModal('<h2>'+esc(title)+'</h2><label class="f" for="ask-t">'+esc(label)+'</label><input id="ask-t" type="text" value="'+esc(def||'')+'" style="width:100%">'+
@@ -5090,7 +5100,9 @@ function viewDaten(){
     '<textarea id="dx-tin" rows="6" style="width:100%" placeholder="Antwort der KI einfügen …">'+esc(S.dx.tin)+'</textarea>'+
     '<div class="row" style="margin-top:.4rem"><button class="btn primary" data-dx="tr-go">Zurückübersetzen</button>'+(S.dx.tout ? '<button class="btn" data-dx="tr-copy">Ergebnis kopieren</button>' : '')+'<button class="btn" data-dx="tr-clear">Leeren</button></div>'+
     (S.dx.tout ? '<div class="panel" style="margin-top:.5rem;white-space:pre-wrap;background:var(--surface-2)">'+esc(S.dx.tout)+'</div>' : '')+
-    '</section>';
+    '</section>'+
+
+    '<section class="panel"><h3 style="margin-top:0">Hinweis zur Nutzung</h3>'+HINWEIS.map((x, i) => '<p class="small" style="'+(i ? 'margin-bottom:0' : 'margin-top:0')+'">'+esc(x)+'</p>').join('')+'</section>';
 }
 
 /* Einlesen: eigene Sicherung oder Sicherung aus dem bisherigen Trainerbuch */
@@ -5174,7 +5186,7 @@ function subscribe(coll){
   });
 }
 async function start(){
-  setSync(); render();
+  setSync(); render(); hinweisZeigen();
   if (!window.claude || typeof window.claude.use !== 'function'){ S.failed = true; setSync(); render(); return; }
   let db = null;
   try{ db = await window.claude.use('db'); }catch(e){ db = null; }

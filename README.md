@@ -4,6 +4,7 @@ Privates Hobbyprojekt für die eigene Trainerarbeit. Keine öffentliche Anwendun
 
 ## Hinweise
 
+- **Mit KI erstellt:** Die App wurde mit KI erstellt und nicht unabhängig geprüft.
 - **Keine Gewähr, kein Support:** Die App wird ohne jede Gewähr bereitgestellt. Es gibt keine Anleitung, keine Hilfe und keine Zusage für Updates. Die Nutzung erfolgt auf eigene Verantwortung.
 - **Unentgeltlich:** Die App wird nicht verkauft und nicht beworben. Sie ist nicht Teil einer gewerblichen Tätigkeit.
 - **Daten:** Eingegebene Daten werden nur auf dem jeweiligen Gerät gespeichert. Sie werden nicht übertragen. Wer die App nutzt, ist selbst für seine Daten und deren Sicherung verantwortlich.
